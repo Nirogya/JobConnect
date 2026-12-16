@@ -16,8 +16,11 @@ export default function Login() {
       const res = await api.post("/auth/login", form);
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("user", JSON.stringify(res.data.user));
-      navigate("/");
-      window.location.reload();
+     if (res.data.user.role === "employer") {
+  navigate("/employer-dashboard");
+} else {
+  navigate("/");
+}
     } catch (err) {
       setError(err.response?.data?.message || "Something went wrong");
     }

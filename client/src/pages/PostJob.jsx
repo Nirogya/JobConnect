@@ -4,10 +4,17 @@ import api from "../api/api";
 
 export default function PostJob() {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ title: "", company: "", location: "", description: "", salary: "" });
+  const [form, setForm] = useState({
+    title: "",
+    company: "",
+    location: "",
+    description: "",
+    salary: "",
+  });
   const [error, setError] = useState("");
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();

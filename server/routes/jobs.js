@@ -13,7 +13,12 @@ router.get("/", async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
-
+const pick = (body) =>
+  Object.fromEntries(
+    ["title", "company", "location", "description", "salary"]
+      .filter((k) => body[k] !== undefined)
+      .map((k) => [k, body[k]])
+  );
 // Get one job (public)
 router.get("/:id", async (req, res) => {
   try {
@@ -31,7 +36,7 @@ router.post("/", auth, async (req, res) => {
     if (req.user.role !== "employer") {
       return res.status(403).json({ message: "Only employers can post jobs" });
     }
-    const job = await Job.create({ ...req.body, postedBy: req.user.id });
+    const job = await Job.create({ ...pick(req.body), postedBy: req.user.id });
     res.status(201).json(job);
   } catch (err) {
     res.status(400).json({ message: err.message });
@@ -46,7 +51,7 @@ router.put("/:id", auth, async (req, res) => {
     if (job.postedBy.toString() !== req.user.id) {
       return res.status(403).json({ message: "Not your job" });
     }
-    Object.assign(job, req.body);
+    Object.assign(job, pick(req.body));
     await job.save();
     res.json(job);
   } catch (err) {
