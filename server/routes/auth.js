@@ -71,16 +71,18 @@ router.post("/register", async (req, res) => {
     });
 
   } catch (err) {
-    if (err.code === 11000) {
-      return res.status(400).json({
-        message: "Email already registered",
-      });
-    }
+  console.error("REGISTRATION ERROR:", err);
 
-    res.status(500).json({
-      message: "Registration failed",
+  if (err.code === 11000) {
+    return res.status(400).json({
+      message: "Email already registered",
     });
   }
+
+  res.status(500).json({
+    message: "Registration failed",
+  });
+}
 });
 
 // LOGIN
@@ -129,10 +131,12 @@ router.post("/login", async (req, res) => {
     });
 
   } catch (err) {
-    res.status(500).json({
-      message: "Login failed",
-    });
-  }
+  console.error("LOGIN ERROR:", err);
+
+  res.status(500).json({
+    message: "Login failed",
+  });
+}
 });
 
 module.exports = router;
