@@ -13,6 +13,12 @@ app.use("/api/applications", require("./routes/applications"));
 app.get("/", (req, res) => {
   res.send("API is running");
 });
+app.get("/test", (req, res) => {
+  res.json({
+    message: "JobConnect backend is working",
+    jobsRoute: "/api/jobs"
+  });
+});
 
 mongoose
   .connect(process.env.MONGO_URI)
