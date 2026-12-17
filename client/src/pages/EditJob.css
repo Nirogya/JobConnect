@@ -1,0 +1,140 @@
+
+.edit-job-page {
+  min-height: 75vh;
+  padding: 45px 20px;
+  background: #f4f7fc;
+}
+
+.edit-job-card {
+  max-width: 750px;
+  margin: auto;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(25, 50, 90, 0.08);
+}
+
+.edit-back-link {
+  color: #3478f6;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.edit-job-heading {
+  text-align: center;
+  margin: 25px 0 30px;
+}
+
+.edit-job-icon {
+  font-size: 35px;
+}
+
+.edit-job-heading h1 {
+  color: #172b4d;
+  margin: 10px 0;
+}
+
+.edit-job-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.edit-job-form {
+  display: grid;
+  gap: 20px;
+}
+
+.edit-job-form label {
+  display: grid;
+  gap: 8px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.edit-job-form input,
+.edit-job-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #dce3ee;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.edit-job-form input:focus,
+.edit-job-form textarea:focus {
+  border-color: #3478f6;
+  box-shadow: 0 0 0 3px rgba(52, 120, 246, 0.1);
+}
+
+.edit-job-form textarea {
+  resize: vertical;
+}
+
+.edit-job-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+
+.edit-job-actions button {
+  border: none;
+  border-radius: 9px;
+  background: #3478f6;
+  color: white;
+  padding: 13px 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.edit-job-actions button:hover {
+  background: #1e5ed0;
+}
+
+.edit-job-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.edit-job-actions a {
+  color: #64748b;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.edit-job-error {
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff1f2;
+  color: #be123c;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.edit-job-message {
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.edit-job-message a {
+  color: #3478f6;
+}
+
+@media (max-width: 600px) {
+  .edit-job-card {
+    padding: 22px 17px;
+  }
+
+  .edit-job-heading h1 {
+    font-size: 24px;
+  }
+}

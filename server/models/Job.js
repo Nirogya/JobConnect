@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const jobSchema = new mongoose.Schema(
@@ -7,7 +8,17 @@ const jobSchema = new mongoose.Schema(
     location: { type: String, required: true },
     description: { type: String, required: true },
     salary: { type: String },
-    postedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+
+    applicationDeadline: {
+      type: Date,
+      required: true,
+    },
+
+    postedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
   },
   { timestamps: true }
 );

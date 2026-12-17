@@ -227,9 +227,9 @@ const myJobs = jobsResponse.data.filter((job) => {
                     <button>View Applicants</button>
                   </Link>
 
-                  <Link to="/">
-                    <button>Edit Job</button>
-                  </Link>
+                  <Link to={`/edit-job/${job._id}`}>
+  <button>Edit Job</button>
+</Link>
 
                   <button
                     onClick={() => handleDelete(job._id)}
