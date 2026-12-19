@@ -1,10 +1,11 @@
-
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import api from "../api/api";
+import { downloadCv } from "../api/cv";
 
 export default function Applicants() {
   const { jobId } = useParams();
+  const navigate = useNavigate();
 
   const [apps, setApps] = useState([]);
   const [error, setError] = useState("");
@@ -16,9 +17,7 @@ export default function Applicants() {
       const res = await api.get(`/applications/job/${jobId}`);
       setApps(res.data);
     } catch (err) {
-      setError(
-        err.response?.data?.message || "Could not load applicants"
-      );
+      setError(err.response?.data?.message || "Could not load applicants");
     } finally {
       setLoading(false);
     }
@@ -28,40 +27,43 @@ export default function Applicants() {
     loadApplicants();
   }, [jobId]);
 
-  const updateStatus = async (applicationId, status) => {
-    try {
-      await api.patch(
-        `/applications/${applicationId}/status`,
-        { status }
-      );
+  // Ask for confirmation before changing a status
+  const updateStatus = (app, status) => {
+    if (status === (app.status || "Pending")) return;
 
-      setApps((previous) =>
-        previous.map((app) =>
-          app._id === applicationId
-            ? { ...app, status }
-            : app
-        )
-      );
-    } catch (err) {
-      alert(
-        err.response?.data?.message ||
-        "Could not update application status"
-      );
+    navigate("/confirm", {
+      state: {
+        type: "update-status",
+        data: {
+          jobId,
+          applicationId: app._id,
+          name: app.applicant?.name || "Applicant",
+          oldStatus: app.status || "Pending",
+          status,
+        },
+      },
+    });
+  };
+
+  const handleCv = async (app) => {
+    try {
+      setError("");
+      await downloadCv(app._id, app.cv?.filename || "cv");
+    } catch {
+      setError("Could not download this CV.");
     }
   };
 
   return (
     <div style={{ maxWidth: 800, margin: "30px auto", padding: 16 }}>
-      <Link to="/">← Back to jobs</Link>
+      <Link to="/employer-dashboard">← Back to dashboard</Link>
 
       <h2 style={{ margin: "20px 0" }}>Manage Applicants</h2>
 
       {loading && <p>Loading applicants...</p>}
       {error && <p style={{ color: "red" }}>{error}</p>}
 
-      {!loading && !error && apps.length === 0 && (
-        <p>No applicants yet.</p>
-      )}
+      {!loading && !error && apps.length === 0 && <p>No applicants yet.</p>}
 
       {apps.map((app) => (
         <div
@@ -78,10 +80,27 @@ export default function Applicants() {
 
           <p>{app.applicant?.email}</p>
 
-          <p>
-            Applied on:{" "}
-            {new Date(app.createdAt).toLocaleDateString()}
+          <p>Applied on: {new Date(app.createdAt).toLocaleDateString()}</p>
+
+          <p style={{ margin: "8px 0" }}>
+            CV:{" "}
+            {app.cv?.filename ? (
+              <button
+                onClick={() => handleCv(app)}
+                style={{ padding: "4px 12px", fontSize: 13 }}
+              >
+                ⬇ Download {app.cv.filename}
+              </button>
+            ) : (
+              <em>Not provided</em>
+            )}
           </p>
+
+          {app.message && (
+            <p style={{ margin: "8px 0" }}>
+              Message: <em>{app.message}</em>
+            </p>
+          )}
 
           <p style={{ margin: "12px 0" }}>
             Current status: <strong>{app.status || "Pending"}</strong>
@@ -91,9 +110,7 @@ export default function Applicants() {
 
           <select
             value={app.status || "Pending"}
-            onChange={(e) =>
-              updateStatus(app._id, e.target.value)
-            }
+            onChange={(e) => updateStatus(app, e.target.value)}
             style={{
               display: "block",
               marginTop: 8,

@@ -1,6 +1,5 @@
-
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import api from "../api/api";
 import "./EditJob.css";
 
@@ -29,7 +28,9 @@ const getMinimumDeadline = () => {
 export default function EditJob() {
   const { jobId } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
 
+  const [original, setOriginal] = useState(null);
   const [form, setForm] = useState({
     title: "",
     company: "",
@@ -62,7 +63,7 @@ export default function EditJob() {
           return;
         }
 
-        setForm({
+        const loaded = {
           title: job.title || "",
           company: job.company || "",
           location: job.location || "",
@@ -71,7 +72,11 @@ export default function EditJob() {
           applicationDeadline: toLocalDateTime(
             job.applicationDeadline
           ),
-        });
+        };
+
+        setOriginal(loaded);
+        // If the user came back from the confirm page, keep their edits
+        setForm(location.state?.draft || loaded);
       } catch (err) {
         setError(
           err.response?.data?.message || "Unable to load job details."
@@ -110,23 +115,21 @@ export default function EditJob() {
       return;
     }
 
-    setSaving(true);
-
-    try {
-      await api.put(`/jobs/${jobId}`, {
-        ...form,
-        applicationDeadline: deadline.toISOString(),
-      });
-
-      alert("Job updated successfully!");
-      navigate("/employer-dashboard");
-    } catch (err) {
-      setError(
-        err.response?.data?.message || "Unable to update job."
-      );
-    } finally {
-      setSaving(false);
-    }
+    // Go to the confirmation page instead of saving straight away
+    navigate("/confirm", {
+      state: {
+        type: "edit-job",
+        data: {
+          jobId,
+          form,
+          original,
+          payload: {
+            ...form,
+            applicationDeadline: deadline.toISOString(),
+          },
+        },
+      },
+    });
   };
 
   if (loading) {
@@ -231,7 +234,7 @@ export default function EditJob() {
 
           <div className="edit-job-actions">
             <button type="submit" disabled={saving}>
-              {saving ? "Saving Changes..." : "Save Changes"}
+              {saving ? "Please wait..." : "Review Changes"}
             </button>
 
             <Link to="/employer-dashboard">Cancel</Link>

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../api/api";
@@ -12,9 +11,9 @@ export default function EmployerDashboard() {
   const user = JSON.parse(localStorage.getItem("user") || "null");
 
   const userId =
-  user?.id ||
-  user?._id ||
-  user?.userId;
+    user?.id ||
+    user?._id ||
+    user?.userId;
 
   useEffect(() => {
     const loadDashboard = async () => {
@@ -23,18 +22,18 @@ export default function EmployerDashboard() {
         setError("");
 
         const jobsResponse = await api.get("/jobs");
-const myJobs = jobsResponse.data.filter((job) => {
-  const ownerId =
-    typeof job.postedBy === "object"
-      ? job.postedBy?._id || job.postedBy?.id
-      : job.postedBy;
+        const myJobs = jobsResponse.data.filter((job) => {
+          const ownerId =
+            typeof job.postedBy === "object"
+              ? job.postedBy?._id || job.postedBy?.id
+              : job.postedBy;
 
-  return (
-    ownerId &&
-    userId &&
-    String(ownerId).trim() === String(userId).trim()
-  );
-});
+          return (
+            ownerId &&
+            userId &&
+            String(ownerId).trim() === String(userId).trim()
+          );
+        });
 
         setJobs(myJobs);
 
@@ -75,35 +74,6 @@ const myJobs = jobsResponse.data.filter((job) => {
 
   const totalApplicants = Object.values(applicantCounts)
     .reduce((total, count) => total + (count ?? 0), 0);
-
-  const handleDelete = async (jobId) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this job?"
-    );
-
-    if (!confirmed) return;
-
-    try {
-      await api.delete(`/jobs/${jobId}`);
-
-      setJobs((previous) =>
-        previous.filter((job) => job._id !== jobId)
-      );
-
-      setApplicantCounts((previous) => {
-        const updated = { ...previous };
-        delete updated[jobId];
-        return updated;
-      });
-
-      alert("Job deleted successfully!");
-    } catch (err) {
-      alert(
-        err.response?.data?.message ||
-        "Unable to delete job"
-      );
-    }
-  };
 
   if (loading) {
     return <p style={{ textAlign: "center", margin: 40 }}>
@@ -221,25 +191,34 @@ const myJobs = jobsResponse.data.filter((job) => {
                   flexWrap: "wrap",
                   marginTop: 15,
                 }}>
-                  <Link
-                    to={`/jobs/${job._id}/applicants`}
-                  >
+                  <Link to={`/jobs/${job._id}/applicants`}>
                     <button>View Applicants</button>
                   </Link>
 
                   <Link to={`/edit-job/${job._id}`}>
-  <button>Edit Job</button>
-</Link>
+                    <button>Edit Job</button>
+                  </Link>
 
-                  <button
-                    onClick={() => handleDelete(job._id)}
-                    style={{
-                      background: "#dc3545",
-                      color: "white",
+                  <Link
+                    to="/confirm"
+                    state={{
+                      type: "delete-job",
+                      data: {
+                        jobId: job._id,
+                        title: job.title,
+                        company: job.company,
+                      },
                     }}
                   >
-                    Delete Job
-                  </button>
+                    <button
+                      style={{
+                        background: "#dc3545",
+                        color: "white",
+                      }}
+                    >
+                      Delete Job
+                    </button>
+                  </Link>
                 </div>
               </div>
             ))

@@ -1,4 +1,3 @@
-
 .navbar {
   width: 100%;
   background: #ffffff;
@@ -213,6 +212,15 @@
 
 .dropdown-logout:hover {
   background: #fff1f2;
+}
+
+.profile-dropdown a.dropdown-logout {
+  color: #dc3545;
+}
+
+.profile-dropdown a.dropdown-logout:hover {
+  background: #fff1f2;
+  color: #dc3545;
 }
 
 @media (max-width: 850px) {

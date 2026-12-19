@@ -1,13 +1,12 @@
-
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import api from "../api/api";
+import { useLocation, useNavigate } from "react-router-dom";
 import "./PostJob.css";
 
 export default function PostJob() {
   const navigate = useNavigate();
+  const location = useLocation();
 
-  const [form, setForm] = useState({
+  const [form, setForm] = useState(location.state?.draft || {
     title: "",
     company: "",
     location: "",
@@ -17,7 +16,7 @@ export default function PostJob() {
   });
 
   const [error, setError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
+  const submitting = false;
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -39,22 +38,19 @@ export default function PostJob() {
       return;
     }
 
-    try {
-      setSubmitting(true);
-
-      await api.post("/jobs", {
-        ...form,
-        applicationDeadline: deadline.toISOString(),
-      });
-
-      navigate("/employer-dashboard");
-    } catch (err) {
-      setError(
-        err.response?.data?.message || "Unable to post job. Please try again."
-      );
-    } finally {
-      setSubmitting(false);
-    }
+    // Go to the confirmation page instead of posting straight away
+    navigate("/confirm", {
+      state: {
+        type: "post-job",
+        data: {
+          form,
+          payload: {
+            ...form,
+            applicationDeadline: deadline.toISOString(),
+          },
+        },
+      },
+    });
   };
 
   return (

@@ -1,0 +1,56 @@
+.flow-page { min-height: 70vh; display: flex; justify-content: center; align-items: flex-start; padding: 50px 20px; background: #f5f7fb; }
+.flow-card { background: #fff; width: 100%; max-width: 560px; border: 1px solid #e8edf5; border-radius: 16px; padding: 38px; box-shadow: 0 14px 40px rgba(20,40,80,.08); }
+.flow-wide { max-width: 680px; }
+.flow-center { text-align: center; }
+.flow-center h1 { font-size: 26px; color: #172b4d; margin-bottom: 10px; }
+.flow-center > p { color: #64748b; font-size: 15px; line-height: 1.6; margin-bottom: 22px; }
+.flow-loading { text-align: center; padding: 60px; color: #64748b; }
+
+.flow-icon { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; margin: 0 auto 18px; }
+.flow-icon-success { background: #e6f9f0; color: #0e9f6e; font-weight: 800; font-size: 38px; }
+.flow-icon-danger { background: #fff1f2; }
+.flow-icon-info { background: #eaf1ff; }
+
+.flow-rows { border: 1px solid #e8edf5; border-radius: 12px; margin-bottom: 20px; overflow: hidden; }
+.flow-rows div { display: flex; justify-content: space-between; gap: 20px; padding: 12px 16px; border-bottom: 1px solid #eef2f7; font-size: 14px; }
+.flow-rows div:last-child { border-bottom: none; }
+.flow-rows span { color: #64748b; flex-shrink: 0; }
+.flow-rows strong { color: #172b4d; text-align: right; overflow-wrap: anywhere; }
+.flow-left { text-align: left; }
+.flow-changed { background: #fff4e5; color: #e8590c; font-style: normal; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-left: 8px; }
+
+.flow-error { background: #fff1f2; color: #dc3545; border: 1px solid #f3c2c7; padding: 12px 14px; border-radius: 10px; font-size: 14px; margin-bottom: 16px; text-align: left; }
+
+.flow-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.flow-actions-center { justify-content: center; }
+.flow-btn { padding: 12px 24px; border-radius: 9px; font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid transparent; cursor: pointer; display: inline-block; }
+.flow-btn:hover { text-decoration: none; }
+.flow-btn:disabled { opacity: .6; cursor: not-allowed; }
+.flow-btn-primary { background: #3478f6; color: #fff; }
+.flow-btn-primary:hover { background: #1e5ed0; }
+.flow-btn-danger { background: #dc3545; color: #fff; }
+.flow-btn-danger:hover { background: #b92b3a; }
+.flow-btn-ghost { background: #fff; color: #475569; border-color: #d5dbe5; }
+.flow-btn-ghost:hover { background: #f1f5f9; }
+
+/* Apply page */
+.flow-steps { display: flex; gap: 10px; margin-bottom: 24px; }
+.flow-steps span { flex: 1; text-align: center; padding: 9px; border-radius: 8px; background: #f1f5f9; color: #94a3b8; font-size: 13px; font-weight: 700; }
+.flow-steps span.on { background: #eaf1ff; color: #3478f6; }
+.flow-job { display: flex; gap: 14px; align-items: center; padding: 16px; background: #f8fafc; border-radius: 12px; margin-bottom: 22px; }
+.flow-job-logo { width: 50px; height: 50px; border-radius: 12px; background: #3478f6; color: #fff; display: grid; place-items: center; font-size: 22px; font-weight: 800; }
+.flow-job h2 { font-size: 18px; color: #172b4d; }
+.flow-job p { color: #64748b; font-size: 14px; }
+.flow-sub { color: #172b4d; margin-bottom: 14px; }
+.flow-form { display: flex; flex-direction: column; gap: 18px; }
+.flow-form label { display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 14px; color: #334155; }
+.flow-form em { font-weight: 400; color: #94a3b8; font-style: normal; }
+.flow-form textarea { resize: vertical; }
+.flow-upload { border: 2px dashed #c9dafc; background: #f7faff; border-radius: 12px; padding: 22px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; font-weight: 400; }
+.flow-upload small { color: #94a3b8; }
+.flow-file { display: flex; align-items: center; gap: 8px; background: #e6f9f0; padding: 10px 14px; border-radius: 10px; font-size: 14px; }
+.flow-file span { color: #64748b; }
+.flow-file button { margin-left: auto; background: transparent; color: #dc3545; border: none; padding: 2px 6px; font-size: 13px; }
+.flow-file button:hover { background: transparent; text-decoration: underline; }
+
+@media (max-width: 520px) { .flow-card { padding: 24px 18px; } .flow-rows div { flex-direction: column; gap: 4px; } .flow-rows strong { text-align: left; } }

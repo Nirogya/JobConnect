@@ -1,6 +1,6 @@
-
 import { useEffect, useState } from "react";
 import api from "../api/api";
+import { downloadCv } from "../api/cv";
 
 export default function MyApplications() {
   const [apps, setApps] = useState([]);
@@ -14,8 +14,7 @@ export default function MyApplications() {
         setApps(res.data);
       } catch (err) {
         setError(
-          err.response?.data?.message ||
-          "Could not load your applications"
+          err.response?.data?.message || "Could not load your applications"
         );
       } finally {
         setLoading(false);
@@ -53,14 +52,28 @@ export default function MyApplications() {
             {app.job?.company} · {app.job?.location}
           </p>
 
-          <p>
-            Applied on:{" "}
-            {new Date(app.createdAt).toLocaleDateString()}
+          <p>Applied on: {new Date(app.createdAt).toLocaleDateString()}</p>
+
+          <p style={{ marginTop: 8 }}>
+            CV:{" "}
+            {app.cv?.filename ? (
+              <button
+                onClick={() =>
+                  downloadCv(app._id, app.cv.filename).catch(() =>
+                    setError("Could not download your CV.")
+                  )
+                }
+                style={{ padding: "4px 12px", fontSize: 13 }}
+              >
+                ⬇ {app.cv.filename}
+              </button>
+            ) : (
+              <em>No CV attached</em>
+            )}
           </p>
 
           <p style={{ marginTop: 12 }}>
-            Application Status:{" "}
-            <strong>{app.status || "Pending"}</strong>
+            Application Status: <strong>{app.status || "Pending"}</strong>
           </p>
         </div>
       ))}

@@ -1,14 +1,14 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./ForgotPassword.css";
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
+  const [notice, setNotice] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert("Password recovery is not configured yet. Please try again later.");
+    setNotice("Password recovery is not configured yet. Please try again later.");
   };
 
   return (
@@ -25,6 +25,12 @@ export default function ForgotPassword() {
         <p>
           Enter your registered email address to begin recovering your account.
         </p>
+
+        {notice && (
+          <div style={{ background: "#fff4e5", color: "#b45309", padding: 12, borderRadius: 10, fontSize: 14, marginBottom: 14 }}>
+            {notice}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit}>
           <label>Email Address</label>

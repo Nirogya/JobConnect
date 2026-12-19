@@ -1,17 +1,8 @@
-
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import "./Navbar.css";
 
 export default function Navbar() {
-  const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("user") || "null");
-
-  const logout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    navigate("/login");
-    window.location.reload();
-  };
 
   const initials = user?.name
     ? user.name.charAt(0).toUpperCase()
@@ -69,9 +60,13 @@ export default function Navbar() {
                   <Link to="/my-applications">My Applications</Link>
                 )}
 
-                <button onClick={logout} className="dropdown-logout">
+                <Link
+                  to="/confirm"
+                  state={{ type: "logout" }}
+                  className="dropdown-logout"
+                >
                   ↪ Logout
-                </button>
+                </Link>
               </div>
             </details>
           ) : (
