@@ -3,8 +3,6 @@ import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import api from "../api/api";
 import "./Flow.css";
 
-// Change to true if you want a CV to be mandatory
-const REQUIRE_CV = false;
 const MAX_SIZE = 2 * 1024 * 1024;
 const ALLOWED = [
   "application/pdf",
@@ -72,8 +70,13 @@ export default function Apply() {
 
   const goReview = (e) => {
     e.preventDefault();
-    if (REQUIRE_CV && !cv) {
+        if (!cv) {
       setError("Please upload your CV to continue.");
+      return;
+    }
+
+    if (!message.trim()) {
+      setError("Please write a cover message to continue.");
       return;
     }
     setError("");
@@ -153,7 +156,7 @@ export default function Apply() {
         ) : step === 1 ? (
           <form onSubmit={goReview} className="flow-form">
             <label>
-              Upload your CV {REQUIRE_CV ? "" : <em>(optional)</em>}
+                            Upload your CV <em>(required)</em>
               <div className="flow-upload">
                 <input type="file" accept=".pdf,.doc,.docx" onChange={handleFile} />
                 <small>PDF, DOC or DOCX · max 2 MB</small>
@@ -168,13 +171,14 @@ export default function Apply() {
             )}
 
             <label>
-              Cover message <em>(optional)</em>
+              Cover message <em>(required)</em>
               <textarea
                 rows={5}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell the employer why you are a good fit..."
                 maxLength={1000}
+                required
               />
             </label>
 

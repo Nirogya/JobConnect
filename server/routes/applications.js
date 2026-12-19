@@ -38,8 +38,12 @@ const handleCvUpload = (req, res, next) => {
 // Job seeker applies for a job (with optional CV)
 router.post("/:jobId", auth, handleCvUpload, async (req, res) => {
   try {
-    if (req.user.role !== "jobseeker") {
-      return res.status(403).json({ message: "Only job seekers can apply" });
+        if (!req.file) {
+      return res.status(400).json({ message: "Please upload your CV" });
+    }
+
+    if (!req.body.message || !req.body.message.trim()) {
+      return res.status(400).json({ message: "Cover message is required" });
     }
 
     const job = await Job.findById(req.params.jobId);
